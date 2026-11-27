@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>try{if(!sessionStorage.getItem('nexcore_auth')&&!localStorage.getItem('nexcore_auth_remember')){location.replace('index.html')}}catch(e){}</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Accounting — NexCore ERP Prototype</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="shared.css" />
+<style>
+  :root{ --accent:#2f6fb2; --accent-strong:#1f4e80; --accent-soft:#e7eff8; }
+  @media (prefers-color-scheme: dark){ :root{ --accent:#6ea8dd; --accent-strong:#8fbfec; --accent-soft:#1d2f42; } }
+  .module-badge{ background:linear-gradient(145deg,#6b87a3,#2f4359); box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 10px -4px rgba(47,67,89,.7); }
+</style>
+</head>
+<body data-module="accounting">
+<header class="topbar">
+  <button class="apps-btn" id="appsBtn" aria-label="Open app launcher" title="All apps">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+  </button>
+  <span class="module-mark">
+    <span class="module-badge" aria-hidden="true">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    </span>
+    <span class="module-name">Accounting</span>
+  </span>
+  <nav class="topnav" aria-label="Accounting sections">
+    <button data-nav="overview" class="active">Overview</button>
+    <button data-nav="journals">Journals</button>
+    <button data-nav="invoices">Invoices</button>
+    <button data-nav="coa">Chart of Accounts</button>
+    <button data-nav="reporting">Reporting</button>
+  </nav>
+  <a class="btn ghost" href="home.html" style="margin-left:auto" title="Back to Home grid">&#8592; Home</a>
+  <div class="topbar-right">
+    <button class="icon-btn" aria-label="Notifications">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+    </button>
+    <button class="avatar" aria-label="Account: Fachrian Albar" data-toast="Signed in as Fachrian Albar">FA</button>
+  </div>
+</header>
+
+<main class="page">
+  <p style="margin:0 0 14px;color:var(--muted);font-size:12px;letter-spacing:.05em;text-transform:uppercase;font-weight:700">Prototype &middot; Sample data only &mdash; no real financial figures</p>
+
+  <!-- ======================= OVERVIEW ======================= -->
+  <section class="view on" id="view-overview" aria-label="Accounting overview">
+    <div class="controlbar"><div class="crumb"><h1>Overview</h1><span class="count">November 2026 &middot; Period open</span></div></div>
+    <div class="op-grid">
+      <div class="panel op-card">
+        <span class="lbl">Cash &amp; bank</span><span class="big">Rp 1,86 M</span>
+        <span class="sub">4 bank accounts reconciled to 25 Nov</span>
+        <span class="act"><button data-goto="journals">Open journals</button></span>
+      </div>
+      <div class="panel op-card">
+        <span class="lbl">Receivables</span><span class="big">Rp 812 jt</span>
+        <span class="sub">5 invoices overdue &middot; oldest 18 days</span>
+        <span class="act"><button data-goto="invoices">Open invoices</button></span>
+      </div>
+      <div class="panel op-card">
+        <span class="lbl">Payables</span><span class="big">Rp 264 jt</span>
+        <span class="sub">Due this week: Rp 148,2 jt (PO/2026/0095)</span>
+        <span class="act"><button data-goto="invoices">Open invoices</button></span>
+      </div>
+    </div>
+    <div class="shortcuts" aria-label="Module shortcuts">
+      <button class="shortcut" type="button" data-form="journal">
+        <span class="sc-ic">＋</span><span><b>New Journal</b><span>Manual entry · needs approval</span></span><span class="sc-go">›</span>
+      </button>
+      <button class="shortcut" type="button" data-goto="journals">
+        <span class="sc-ic">▤</span><span><b>Journals</b><span>6 entries · 1 draft</span></span><span class="sc-go">›</span>
+      </button>
+      <button class="shortcut" type="button" data-goto="invoices">
+        <span class="sc-ic">▧</span><span><b>Invoices</b><span>6 invoices · 1 overdue</span></span><span class="sc-go">›</span>
+      </button>
+      <button class="shortcut" type="button" data-goto="coa">
+        <span class="sc-ic">≡</span><span><b>Chart of Accounts</b><span>559 accounts · 12 shown</span></span><span class="sc-go">›</span>
+      </button>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-head"><h2>Profit &amp; loss — year to date</h2><button class="link" data-goto="reporting">Full reporting</button></div>
+        <div class="chart" role="img" aria-label="Bar chart of monthly net profit, June to November 2026">
+          <svg viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g stroke="var(--line-soft)"><line x1="34" y1="30" x2="540" y2="30"/><line x1="34" y1="75" x2="540" y2="75"/><line x1="34" y1="120" x2="540" y2="120"/><line x1="34" y1="165" x2="540" y2="165"/></g>
+            <g fill="var(--accent)" opacity="0.88">
+              <rect x="66" y="100" width="46" height="65" rx="4"/><rect x="146" y="90" width="46" height="75" rx="4"/>
+              <rect x="226" y="108" width="46" height="57" rx="4"/><rect x="306" y="76" width="46" height="89" rx="4"/>
+              <rect x="386" y="84" width="46" height="81" rx="4"/><rect x="466" y="60" width="46" height="105" rx="4"/>
+            </g>
+            <g font-family="inherit" font-size="11.5" font-weight="700" fill="var(--ink-2)" text-anchor="middle">
+              <text x="89" y="92">412</text><text x="169" y="82">468</text><text x="249" y="100">388</text>
+              <text x="329" y="68">521</text><text x="409" y="76">490</text><text x="489" y="52">566</text>
+            </g>
+            <g font-family="inherit" font-size="11.5" fill="var(--muted)" text-anchor="middle">
+              <text x="89" y="186">Jun</text><text x="169" y="186">Jul</text><text x="249" y="186">Aug</text>
+              <text x="329" y="186">Sep</text><text x="409" y="186">Oct</text><text x="489" y="186">Nov</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Latest activity</h2></div>
+        <ul class="activity">
+          <li><span class="ic">&#10003;</span><div><div class="tx"><b>System</b> — Invoice INV/2026/0188 posted from SO/2026/0042 (Rp 486,5 jt)</div><div class="when">Today, 10:14</div></div></li>
+          <li><span class="ic">&#8596;</span><div><div class="tx"><b>System</b> — Bank reconciliation completed, BCA Operational</div><div class="when">Yesterday, 16:40</div></div></li>
+          <li><span class="ic">!</span><div><div class="tx"><b>System</b> — Vendor bill matched PO/2026/0084 — 3-way match passed</div><div class="when">Mon, 24 Nov</div></div></li>
+        </ul>
+      </div>
+    </div>
+      <div class="panel" style="margin-top:16px">
+      <div class="panel-head"><h2>Pending approvals</h2><span class="pill amber" data-pending-count>3 pending</span></div>
+      <ul class="approvals">
+      <li>
+        <div class="ap-main"><div class="ap-t">JE/2026/0137 — approve manual accrual</div><div class="ap-s">Accounting · entered by Dewi L. · Utilities Accrual</div></div>
+        <span class="ap-amt">Rp 12,5 jt</span>
+        <span class="ap-btns"><button class="approve-btn" type="button" data-approve>Approve</button><button class="reject-btn" type="button" data-reject>Reject</button></span>
+      </li>
+      <li>
+        <div class="ap-main"><div class="ap-t">INV/2026/0185 — follow up overdue</div><div class="ap-s">Accounting · PT Sinar Abadi · 18 days overdue</div></div>
+        <span class="ap-amt">Rp 274,6 jt</span>
+        <span class="ap-btns"><button class="approve-btn" type="button" data-approve>Approve</button><button class="reject-btn" type="button" data-reject>Reject</button></span>
+      </li>
+      <li>
+        <div class="ap-main"><div class="ap-t">VB/2026/0094 — approve payment</div><div class="ap-s">Accounting · PT Global Steelindo · due 06 Dec</div></div>
+        <span class="ap-amt">Rp 264,8 jt</span>
+        <span class="ap-btns"><button class="approve-btn" type="button" data-approve>Approve</button><button class="reject-btn" type="button" data-reject>Reject</button></span>
+      </li>
+      </ul>
+    </div>
+</section>
+
+  <!-- ======================= JOURNALS ======================= -->
+  <section class="view" id="view-journals" aria-label="Journals">
+    <div class="controlbar">
+      <div class="crumb"><h1>Journals</h1><span class="count">6 entries &middot; November 2026 &middot; sample</span></div>
+      <button class="btn primary" data-form="journal">+ New Journal</button>
+      <div class="searchbox">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="journalSearch" data-search-table="journalTable" placeholder="Search journal, account, source…" aria-label="Search journals" />
+      </div>
+    </div>
+    <div class="panel">
+      <table class="grid" id="journalTable">
+        <thead><tr><th>Journal</th><th>Source</th><th>Date</th><th>Account</th><th class="num">Debit</th><th class="num">Credit</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td data-k="Journal"><span class="ref">JE/2026/0142</span></td><td data-k="Source"><span class="cell-main">Sales invoice INV/2026/0188</span><div class="cell-sub">SO/2026/0042 &middot; PT Maju Bersama</div></td><td data-k="Date">27 Nov 2026</td><td data-k="Account">120001 · Trade Receivables</td><td class="num" data-k="Debit">Rp 486,5 jt</td><td class="num" data-k="Credit">—</td><td data-k="Status"><span class="pill green">Posted</span></td></tr>
+          <tr><td data-k="Journal"><span class="ref">JE/2026/0141</span></td><td data-k="Source"><span class="cell-main">Goods receipt GR/2026/0312</span><div class="cell-sub">PO/2026/0087 &middot; PT Sumber Baja Nusantara</div></td><td data-k="Date">26 Nov 2026</td><td data-k="Account">130001 · Inventory — Raw Materials</td><td class="num" data-k="Debit">Rp 178,3 jt</td><td class="num" data-k="Credit">—</td><td data-k="Status"><span class="pill green">Posted</span></td></tr>
+          <tr><td data-k="Journal"><span class="ref">JE/2026/0140</span></td><td data-k="Source"><span class="cell-main">Vendor bill VB/2026/0096</span><div class="cell-sub">PO/2026/0084 &middot; 3-way match passed</div></td><td data-k="Date">25 Nov 2026</td><td data-k="Account">210001 · Trade Payables</td><td class="num" data-k="Debit">—</td><td class="num" data-k="Credit">Rp 64,1 jt</td><td data-k="Status"><span class="pill green">Posted</span></td></tr>
+          <tr><td data-k="Journal"><span class="ref">JE/2026/0139</span></td><td data-k="Source"><span class="cell-main">Payroll November 2026</span><div class="cell-sub">HR &amp; Payroll &middot; 50 employees</div></td><td data-k="Date">25 Nov 2026</td><td data-k="Account">610001 · Salaries &amp; Wages</td><td class="num" data-k="Debit">Rp 412,0 jt</td><td class="num" data-k="Credit">—</td><td data-k="Status"><span class="pill green">Posted</span></td></tr>
+          <tr><td data-k="Journal"><span class="ref">JE/2026/0138</span></td><td data-k="Source"><span class="cell-main">Depreciation November 2026</span><div class="cell-sub">Fixed Assets &middot; 34 assets</div></td><td data-k="Date">24 Nov 2026</td><td data-k="Account">160004 · Accumulated Depreciation</td><td class="num" data-k="Debit">—</td><td class="num" data-k="Credit">Rp 96,4 jt</td><td data-k="Status"><span class="pill green">Posted</span></td></tr>
+          <tr><td data-k="Journal"><span class="ref">JE/2026/0137</span></td><td data-k="Source"><span class="cell-main">Manual adjustment — accrual</span><div class="cell-sub">Entered by Dewi L. &middot; needs approval</div></td><td data-k="Date">24 Nov 2026</td><td data-k="Account">610002 · Utilities Accrual</td><td class="num" data-k="Debit">Rp 12,5 jt</td><td class="num" data-k="Credit">—</td><td data-k="Status"><span class="pill amber">Draft</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:12.5px;margin:12px 2px 0">Most journals are generated automatically by Procurement, Inventory, Sales and Payroll. Manual journals need approval before posting.</p>
+  </section>
+
+  <!-- ======================= INVOICES ======================= -->
+  <section class="view" id="view-invoices" aria-label="Invoices">
+    <div class="controlbar"><div class="crumb"><h1>Invoices</h1><span class="count">6 invoices &middot; sample</span></div>
+    <button class="btn primary" data-form="invoice">+ New Invoice</button><div class="searchbox">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" data-search-table="invoiceTable" placeholder="Search invoices…" aria-label="Search invoices" />
+      </div></div>
+    <div class="panel">
+      <table class="grid" id="invoiceTable">
+        <thead><tr><th>Invoice</th><th>Partner</th><th>Type</th><th>Due date</th><th class="num">Total</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td data-k="Invoice"><span class="ref">INV/2026/0188</span></td><td data-k="Partner"><span class="cell-main">PT Maju Bersama</span><div class="cell-sub">Customer &middot; SO/2026/0042</div></td><td data-k="Type">Customer invoice</td><td data-k="Due">25 Dec 2026</td><td class="num" data-k="Total">Rp 486,5 jt</td><td data-k="Status"><span class="pill blue">Unpaid</span></td></tr>
+          <tr><td data-k="Invoice"><span class="ref">INV/2026/0185</span></td><td data-k="Partner"><span class="cell-main">PT Sinar Abadi</span><div class="cell-sub">Customer &middot; SO/2026/0039</div></td><td data-k="Type">Customer invoice</td><td data-k="Due"><span class="late">09 Nov 2026 · 18 days overdue</span></td><td class="num" data-k="Total">Rp 274,6 jt</td><td data-k="Status"><span class="pill gold">Overdue</span></td></tr>
+          <tr><td data-k="Invoice"><span class="ref">VB/2026/0096</span></td><td data-k="Partner"><span class="cell-main">CV Mitra Teknik Sejahtera</span><div class="cell-sub">Vendor &middot; PO/2026/0084</div></td><td data-k="Type">Vendor bill</td><td data-k="Due">09 Dec 2026</td><td class="num" data-k="Total">Rp 64,1 jt</td><td data-k="Status"><span class="pill blue">To pay</span></td></tr>
+          <tr><td data-k="Invoice"><span class="ref">VB/2026/0094</span></td><td data-k="Partner"><span class="cell-main">PT Global Steelindo</span><div class="cell-sub">Vendor &middot; PO/2026/0091</div></td><td data-k="Type">Vendor bill</td><td data-k="Due">06 Dec 2026</td><td class="num" data-k="Total">Rp 264,8 jt</td><td data-k="Status"><span class="pill amber">Partially received</span></td></tr>
+          <tr><td data-k="Invoice"><span class="ref">INV/2026/0182</span></td><td data-k="Partner"><span class="cell-main">CV Cahaya Timur</span><div class="cell-sub">Customer &middot; SO/2026/0040</div></td><td data-k="Type">Customer invoice</td><td data-k="Due">22 Dec 2026</td><td class="num" data-k="Total">Rp 158,2 jt</td><td data-k="Status"><span class="pill blue">Unpaid</span></td></tr>
+          <tr><td data-k="Invoice"><span class="ref">VB/2026/0091</span></td><td data-k="Partner"><span class="cell-main">PT Aneka Kimia Raya</span><div class="cell-sub">Vendor &middot; PO/2026/0081</div></td><td data-k="Type">Vendor bill</td><td data-k="Due">12 Dec 2026</td><td class="num" data-k="Total">Rp 121,5 jt</td><td data-k="Status"><span class="pill gray">Draft</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======================= CHART OF ACCOUNTS ======================= -->
+  <section class="view" id="view-coa" aria-label="Chart of accounts">
+    <div class="controlbar"><div class="crumb"><h1>Chart of Accounts</h1><span class="count">559 accounts in master data &middot; 12 shown &middot; sample</span></div>
+    <button class="btn primary" data-form="account">+ New Account</button>
+    <div class="searchbox">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="coaSearch" data-search-table="coaTable" placeholder="Search code or account name…" aria-label="Search accounts" />
+    </div></div>
+    <div class="panel">
+      <table class="grid" id="coaTable">
+        <thead><tr><th>Code</th><th>Account</th><th>Type</th><th class="num">Balance</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td data-k="Code"><span class="ref">1100.001</span></td><td data-k="Account"><span class="cell-main">Bank Mandiri — Operational</span></td><td data-k="Type">Asset · Cash &amp; bank</td><td class="num" data-k="Balance">Rp 1,12 M</td><td data-k="Status"><span class="pill green">Active</span></td></tr>
+          <tr><td data-k="Code"><span class="ref">1100.002</span></td><td data-k="Account"><span class="cell-main">BCA — Payroll &amp; Collection</span></td><td data-k="Type">Asset · Cash &amp; bank</td><td class="num" data-k="Balance">Rp 742 jt</td><td data-k="Status"><span class="pill green">Active</span></td></tr>
+          <tr><td data-k="Code"><span class="ref">120001</span></td><td data-k="Account"><span class="cell-main">Trade Receivables</span></td><td data-k="Type">Asset · Receivables</td><td class="num" data-k="Balance">Rp 812 jt</td><td data-k="Status"><span class="pill green">Active</span></td></tr>
+          <tr><td data-k="Code"><span class="ref">130001</span></td><td data-k="Account"><span class="cell-main">Inventory — Raw Materials</span></td><td data-k="Type">Asset · Inventory</td><td class="num" data-k="Balance">Rp 2,98 M</td><td data-k="Status"><span class="pill green">Active</span></td></tr>
+          <tr><td data-k="Code"><span class="ref">140001</span></td><td data-k="Account"><span class="cell-main">VAT Input (PPN Masukan)</span></td><td data-k="Type">Asset · Tax</td><td class="num" data-k="Balance">Rp 186 jt</td><td data-k="Status"><span class="pill green">Active</span></td></tr>
+          <tr><td data-k="Code"><span class="ref">160004</span></td><td data-k="Account"><span class="cell-main">Heavy Equipment — at cost</span></td><td data-k="Type">Asset · Fixed assets</td><td class="num" data-k="Balance">Rp 8,42 M</td><td data-k="Status"><span class="pill green">Active</span></td></tr>
+          <tr><td data-k="Code"><span class="ref">210001</span></td><td data-k="Account"><span class="cell-main">Trade Payables</span></td><td data-k="Type">Liability · Payables</td><td class="num" data-k="Balance">Rp 264 jt</td><td data-k="Status"><span class="pill green">Active</span></td></tr>
+          <tr><td data-k="Code"><span class="ref">220001</span></td><td data-k="Account"><span class="cell-main">VAT Output (PPN Keluaran)</span></td><td data-k="Type">Liability · Tax</td><td class="num" data-k="Balance">Rp 231 jt</td><td data-k="Status"><span class="pill green">Active</span></td></tr>
+          <tr><td data-k="Code"><span class="ref">410001</span></td><td data-k="Account"><span class="cell-main">Revenue — Overburden (BCM)</span></td><td data-k="Type">Revenue</td><td class="num" data-k="Balance">Rp 6,84 M</td><td data-k="Status"><span class="pill green">Active</span></td></tr>
+          <tr><td data-k="Code"><span class="ref">410002</span></td><td data-k="Account"><span class="cell-main">Revenue — Coal Getting</span></td><td data-k="Type">Revenue</td><td class="num" data-k="Balance">Rp 4,12 M</td><td data-k="Status"><span class="pill green">Active</span></td></tr>
+          <tr><td data-k="Code"><span class="ref">410003</span></td><td data-k="Account"><span class="cell-main">Revenue — Coal Hauling</span></td><td data-k="Type">Revenue</td><td class="num" data-k="Balance">Rp 3,26 M</td><td data-k="Status"><span class="pill green">Active</span></td></tr>
+          <tr><td data-k="Code"><span class="ref">610001</span></td><td data-k="Account"><span class="cell-main">Salaries &amp; Wages</span></td><td data-k="Type">Expense · HR</td><td class="num" data-k="Balance">Rp 3,98 M</td><td data-k="Status"><span class="pill green">Active</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======================= REPORTING ======================= -->
+  <section class="view" id="view-reporting" aria-label="Accounting reporting">
+    <div class="controlbar"><div class="crumb"><h1>Reporting</h1><span class="count">November 2026</span></div></div>
+    <div class="op-grid">
+      <div class="panel op-card"><span class="lbl">Net profit (YTD)</span><span class="big">Rp 4,62 M</span><span class="sub">Margin 18,4% &middot; vs 16,9% last year</span></div>
+      <div class="panel op-card"><span class="lbl">Trial balance difference</span><span class="big">Rp 0</span><span class="sub">Debits equal credits — books balanced</span></div>
+      <div class="panel op-card"><span class="lbl">VAT payable (Nov)</span><span class="big">Rp 45 jt</span><span class="sub">Output Rp 231 jt − Input Rp 186 jt</span></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Trial balance — summary</h2></div>
+      <table class="grid">
+        <thead><tr><th>Group</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead>
+        <tbody>
+          <tr><td data-k="Group"><span class="cell-main">Assets</span></td><td class="num" data-k="Debit">Rp 14,38 M</td><td class="num" data-k="Credit">—</td></tr>
+          <tr><td data-k="Group"><span class="cell-main">Liabilities</span></td><td class="num" data-k="Debit">—</td><td class="num" data-k="Credit">Rp 2,14 M</td></tr>
+          <tr><td data-k="Group"><span class="cell-main">Equity</span></td><td class="num" data-k="Debit">—</td><td class="num" data-k="Credit">Rp 7,62 M</td></tr>
+          <tr><td data-k="Group"><span class="cell-main">Revenue</span></td><td class="num" data-k="Debit">—</td><td class="num" data-k="Credit">Rp 14,22 M</td></tr>
+          <tr><td data-k="Group"><span class="cell-main">Expenses</span></td><td class="num" data-k="Debit">Rp 9,60 M</td><td class="num" data-k="Credit">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+      <p class="proto-foot">Prototype · Sample data only</p>
+</main>
+
+<div class="launcher" id="launcher" role="dialog" aria-modal="true" aria-label="All applications">
+  <div class="launcher-card">
+    <h2>All Applications</h2>
+    <p>Procurement, Inventory, Sales and Accounting are built in this prototype. Other modules follow the same layout pattern.</p>
+    <div class="app-grid" id="appGrid"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toastEl=document.getElementById('toast'),timer=null;
+  function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){toastEl.classList.remove('on')},2600);}
+  var views={overview:document.getElementById('view-overview'),journals:document.getElementById('view-journals'),invoices:document.getElementById('view-invoices'),coa:document.getElementById('view-coa'),reporting:document.getElementById('view-reporting')};
+  var navBtns=Array.prototype.slice.call(document.querySelectorAll('.topnav button'));
+  function show(n){Object.keys(views).forEach(function(k){views[k].classList.toggle('on',k===n)});navBtns.forEach(function(b){b.classList.toggle('active',b.getAttribute('data-nav')===n)});window.scrollTo({top:0});}
+  navBtns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-nav'))})});
+  document.querySelectorAll('[data-goto]').forEach(function(el){el.addEventListener('click',function(){show(el.getAttribute('data-goto'))})});
+  document.querySelectorAll('[data-toast]').forEach(function(el){el.addEventListener('click',function(){toast(el.getAttribute('data-toast'))})});
+  function bindSearch(id,tableId){var s=document.getElementById(id);if(!s)return;s.addEventListener('input',function(){var q=s.value.trim().toLowerCase();document.querySelectorAll('#'+tableId+' tbody tr').forEach(function(r){r.style.display=!q||r.textContent.toLowerCase().indexOf(q)!==-1?'':'none'})});}
+  bindSearch('journalSearch','journalTable');bindSearch('coaSearch','coaTable');
+  var apps=[['Procurement','#e07f2e','P','procurement.html'],['Inventory','#14705e','I','inventory.html'],['Sales','#ea580c','S','sales.html'],['Accounting','#2f6fb2','A',null],['CRM','#c2507a','C',null],['Manufacturing','#4a4a9e','M',null],['Quality','#16697d','Q',null],['Maintenance','#85602a','Mt',null],['Projects','#3a7a41','Pj',null],['Fixed Assets','#6b5732','FA',null],['HR & Payroll','#a8542a','HR',null],['Cash & Bank','#1f5677','CB',null],['Tax','#9a7d12','Tx',null],['Reports & BI','#5468a8','R',null],['Settings','#4e4e56','St',null],['Dashboards','#2e5f8a','D',null],['Budget & Control','#657d1e','B',null]];
+  var appGrid=document.getElementById('appGrid');
+  apps.forEach(function(a){
+    var b=document.createElement('button');b.className='app-tile'+(a[0]==='Accounting'?' current':'');
+    var ic=document.createElement('span');ic.className='tile-ic';ic.style.background=a[1];ic.style.fontWeight='800';ic.style.fontSize='15px';ic.textContent=a[2];
+    var lb=document.createElement('span');lb.textContent=a[0];
+    b.appendChild(ic);b.appendChild(lb);
+    b.addEventListener('click',function(){launcher.classList.remove('on');if(a[3]){window.location.href=a[3]}else if(a[0]==='Accounting'){show('overview')}else{toast(a[0]+' follows the same inside layout — Accounting is the designed sample')}});
+    appGrid.appendChild(b);
+  });
+  var launcher=document.getElementById('launcher');
+  document.getElementById('appsBtn').addEventListener('click',function(){launcher.classList.add('on')});
+  launcher.addEventListener('click',function(e){if(e.target===launcher)launcher.classList.remove('on')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')launcher.classList.remove('on')});
+})();
+</script>
+<script src="app.js"></script>
+</body>
+</html>

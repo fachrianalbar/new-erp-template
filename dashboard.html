@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<script>try{if(!sessionStorage.getItem('nexcore_auth')&&!localStorage.getItem('nexcore_auth_remember')){location.replace('index.html')}}catch(e){}</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Dashboards — NexCore ERP Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="shared.css" />
+  </head>
+  <body data-module="dashboards">
+    <header class="topbar">
+      <button class="apps-btn" id="appsBtn" aria-label="Open app launcher" title="All apps">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+      </button>
+      <span class="module-mark">
+        <span class="module-badge" style="background:linear-gradient(145deg,#6aa9d6,#2e5f8a);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 10px -4px rgba(46,95,138,.7)" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        </span>
+        <span class="module-name">Dashboards</span>
+      </span>
+      <nav class="topnav" aria-label="Dashboard sections">
+        <button data-nav="overview" class="active">Overview</button>
+        <button data-nav="reports">Reports</button>
+        <button data-nav="analytics">Analytics</button>
+      </nav>
+      <label class="mobile-nav">
+        <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Section</span>
+        <select id="mobileNav" aria-label="Dashboard section">
+          <option value="overview" selected>Overview</option>
+          <option value="reports">Reports</option>
+          <option value="analytics">Analytics</option>
+        </select>
+      </label>
+      <a class="btn ghost" href="home.html" style="margin-left:auto" title="Back to Home grid">&#8592; Home</a>
+      <div class="topbar-right">
+        <button class="icon-btn" aria-label="Messages" data-toast="3 unread messages">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          <span class="dot" aria-hidden="true"></span>
+        </button>
+        <button class="icon-btn" aria-label="Notifications">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="avatar" aria-label="Account: Fachrian Albar" data-toast="Signed in as Fachrian Albar — Finance Director">FA</button>
+      </div>
+    </header>
+
+    <main class="page">
+
+      <!-- ======================= OVERVIEW ======================= -->
+      <section class="view on" id="view-overview" aria-label="Dashboard overview">
+        <div class="controlbar">
+          <div class="crumb"><h1>Company Dashboard</h1><span class="count">November 2026 &middot; Prototype &middot; Sample data only</span></div>
+          <button class="btn" data-toast="Dashboard exported as PDF (sample)">Export PDF</button>
+          <button class="btn primary" data-toast="Dashboard refreshed — sample data, November 2026">Refresh</button>
+        </div>
+
+        <div class="alert amber" role="alert">
+          <span class="alert-ic">⚠</span>
+          <div><b>3 items need your attention:</b> 1 purchase order is late, 1 invoice is 18 days overdue, and 2 products are below reorder point.</div>
+          <button class="btn" type="button" data-goto-approvals>Review</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="panel kpi">
+            <span class="lbl">Revenue (Nov)</span>
+            <div class="big">Rp 4,3 M</div>
+            <div class="sub"><span class="up">▲ 18% vs Oct</span> · target Rp 4,0 M</div>
+          </div>
+          <div class="panel kpi">
+            <span class="lbl">Sales orders (Nov)</span>
+            <div class="big">42</div>
+            <div class="sub"><span class="up">▲ 12% vs Oct</span> · 6 open now</div>
+          </div>
+          <div class="panel kpi">
+            <span class="lbl">Purchases (Nov)</span>
+            <div class="big">Rp 3,4 M</div>
+            <div class="sub"><span class="down">▼ spend up 18%</span> · 5 open POs</div>
+          </div>
+          <div class="panel kpi">
+            <span class="lbl">Stock value</span>
+            <div class="big">Rp 2,98 M</div>
+            <div class="sub"><span class="down">▼ 14 items below reorder</span></div>
+          </div>
+        </div>
+
+        <div class="shortcuts" aria-label="Module shortcuts">
+          <button class="shortcut" type="button" onclick="window.location.href='procurement.html'">
+            <span class="sc-ic">🛒</span><span><b>Procurement</b><span>4 RFQs to approve</span></span><span class="sc-go">›</span>
+          </button>
+          <button class="shortcut" type="button" onclick="window.location.href='inventory.html'">
+            <span class="sc-ic">📦</span><span><b>Inventory</b><span>14 items low stock</span></span><span class="sc-go">›</span>
+          </button>
+          <button class="shortcut" type="button" onclick="window.location.href='sales.html'">
+            <span class="sc-ic">📈</span><span><b>Sales</b><span>7 orders to deliver</span></span><span class="sc-go">›</span>
+          </button>
+          <button class="shortcut" type="button" onclick="window.location.href='accounting.html'">
+            <span class="sc-ic">📖</span><span><b>Accounting</b><span>5 invoices overdue</span></span><span class="sc-go">›</span>
+          </button>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Sales vs purchases — Jun to Nov 2026</h2>
+              <span class="legend"><span><i style="background:var(--accent)"></i>Sales (Rp M)</span><span><i style="background:var(--gold)"></i>Purchases (Rp M)</span></span>
+            </div>
+            <div class="chart" role="img" aria-label="Line chart of sales versus purchases, June to November 2026. Sales rise from 2.1 to 4.3 billion rupiah; purchases from 1.9 to 3.4.">
+              <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <g stroke="var(--line-soft)"><line x1="34" y1="30" x2="540" y2="30"/><line x1="34" y1="75" x2="540" y2="75"/><line x1="34" y1="120" x2="540" y2="120"/><line x1="34" y1="165" x2="540" y2="165"/></g>
+                <g font-family="inherit" font-size="11" fill="var(--muted)">
+                  <text x="8" y="34">4</text><text x="8" y="79">3</text><text x="8" y="124">2</text><text x="8" y="169">1</text>
+                </g>
+                <polyline points="89,138 169,120 249,146 329,102 409,84 489,40" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="89,150 169,132 249,158 329,116 409,124 489,84" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 0"/>
+                <g fill="var(--accent)"><circle cx="89" cy="138" r="4"/><circle cx="169" cy="120" r="4"/><circle cx="249" cy="146" r="4"/><circle cx="329" cy="102" r="4"/><circle cx="409" cy="84" r="4"/><circle cx="489" cy="40" r="4"/></g>
+                <g fill="var(--gold)"><circle cx="89" cy="150" r="4"/><circle cx="169" cy="132" r="4"/><circle cx="249" cy="158" r="4"/><circle cx="329" cy="116" r="4"/><circle cx="409" cy="124" r="4"/><circle cx="489" cy="84" r="4"/></g>
+                <g font-family="inherit" font-size="11.5" font-weight="700" fill="var(--ink-2)" text-anchor="middle">
+                  <text x="489" y="30">4,3</text><text x="489" y="74">3,4</text>
+                </g>
+                <g font-family="inherit" font-size="11.5" fill="var(--muted)" text-anchor="middle">
+                  <text x="89" y="196">Jun</text><text x="169" y="196">Jul</text><text x="249" y="196">Aug</text>
+                  <text x="329" y="196">Sep</text><text x="409" y="196">Oct</text><text x="489" y="196">Nov</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="panel" id="approvalsPanel">
+            <div class="panel-head"><h2>Pending approvals</h2><span class="pill amber" data-pending-count>4 pending</span></div>
+            <ul class="approvals">
+              <li>
+                <div class="ap-main"><div class="ap-t">RFQ/2026/0118 — select winner</div><div class="ap-s">Procurement · 3 quotations · best score 88</div></div>
+                <span class="ap-amt">Rp 148,2 jt</span>
+                <span class="ap-btns"><button class="approve-btn" type="button" data-approve>Approve</button><button class="reject-btn" type="button" data-reject>Reject</button></span>
+              </li>
+              <li>
+                <div class="ap-main"><div class="ap-t">JE/2026/0137 — manual accrual</div><div class="ap-s">Accounting · entered by Dewi L. · Rp 12,5 jt</div></div>
+                <span class="ap-amt">Rp 12,5 jt</span>
+                <span class="ap-btns"><button class="approve-btn" type="button" data-approve>Approve</button><button class="reject-btn" type="button" data-reject>Reject</button></span>
+              </li>
+              <li>
+                <div class="ap-main"><div class="ap-t">TRF/2026/0140 — inter-warehouse transfer</div><div class="ap-s">Inventory · HQ Jakarta → Plant 2 · 3 lines</div></div>
+                <span class="ap-amt">—</span>
+                <span class="ap-btns"><button class="approve-btn" type="button" data-approve>Approve</button><button class="reject-btn" type="button" data-reject>Reject</button></span>
+              </li>
+              <li>
+                <div class="ap-main"><div class="ap-t">SO/2026/0040 — credit hold release</div><div class="ap-s">Sales · CV Cahaya Timur · over credit limit</div></div>
+                <span class="ap-amt">Rp 158,2 jt</span>
+                <span class="ap-btns"><button class="approve-btn" type="button" data-approve>Approve</button><button class="reject-btn" type="button" data-reject>Reject</button></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-top:16px">
+          <div class="panel">
+            <div class="panel-head"><h2>Top products by sales value</h2><button class="link" type="button" onclick="window.location.href='sales.html'">All orders</button></div>
+            <table class="grid">
+              <thead><tr><th>Product</th><th class="num">Qty sold</th><th class="num">Sales value</th><th class="num">Share</th></tr></thead>
+              <tbody>
+                <tr><td data-k="Product"><span class="cell-main">Steel plate SS400 12 mm</span><div class="cell-sub">STL-SS400-12</div></td><td class="num" data-k="Qty">640 sheets</td><td class="num" data-k="Value">Rp 1,54 M</td><td class="num" data-k="Share">36%</td></tr>
+                <tr><td data-k="Product"><span class="cell-main">Conveyor belt 800 mm</span><div class="cell-sub">CNV-800</div></td><td class="num" data-k="Qty">1.180 m</td><td class="num" data-k="Value">Rp 1,02 M</td><td class="num" data-k="Share">24%</td></tr>
+                <tr><td data-k="Product"><span class="cell-main">Hydraulic hose 2SN DN25</span><div class="cell-sub">HYD-2SN-25</div></td><td class="num" data-k="Qty">1.640 pcs</td><td class="num" data-k="Value">Rp 796 jt</td><td class="num" data-k="Share">19%</td></tr>
+                <tr><td data-k="Product"><span class="cell-main">Excavator filter kit</span><div class="cell-sub">FLT-EXC-01</div></td><td class="num" data-k="Qty">486 kits</td><td class="num" data-k="Value">Rp 432 jt</td><td class="num" data-k="Share">10%</td></tr>
+                <tr><td data-k="Product"><span class="cell-main">Industrial lubricant ISO 68</span><div class="cell-sub">LUB-ISO68</div></td><td class="num" data-k="Qty">212 drums</td><td class="num" data-k="Value">Rp 233 jt</td><td class="num" data-k="Share">5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Recent activity</h2></div>
+            <ul class="activity">
+              <li><span class="ic">✓</span><div><div class="tx"><b>Dewi Lestari</b> selected a winner on RFQ/2026/0115</div><div class="when">Today, 09:12</div></div></li>
+              <li><span class="ic">✓</span><div><div class="tx"><b>System</b> — Invoice INV/2026/0188 posted from SO/2026/0042 (Rp 486,5 jt)</div><div class="when">Today, 10:14</div></div></li>
+              <li><span class="ic">→</span><div><div class="tx"><b>System</b> — Delivery DN/2026/0334 shipped for SO/2026/0042</div><div class="when">Yesterday, 15:20</div></div></li>
+              <li><span class="ic">!</span><div><div class="tx"><b>System</b> — Hydraulic hose below reorder point, suggestion created</div><div class="when">Mon, 24 Nov</div></div></li>
+              <li><span class="ic">✓</span><div><div class="tx"><b>System</b> — Bank reconciliation completed, BCA Operational</div><div class="when">Yesterday, 16:40</div></div></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= REPORTS ======================= -->
+      <section class="view" id="view-reports" aria-label="Reports">
+        <div class="controlbar">
+          <div class="crumb"><h1>Report Center</h1><span class="count">12 saved reports &middot; sample</span></div>
+          <div class="searchbox">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" data-search-table="reportTable" placeholder="Search reports…" aria-label="Search reports" />
+          </div>
+        </div>
+        <div class="panel">
+          <table class="grid" id="reportTable">
+            <thead><tr><th>Report</th><th>Module</th><th>Period</th><th>Updated</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr class="clickable" data-toast="Sales by product — November 2026 (sample)"><td data-k="Report"><span class="cell-main">Sales by product</span><div class="cell-sub">Revenue, qty and margin per product</div></td><td data-k="Module">Sales</td><td data-k="Period">Nov 2026</td><td data-k="Updated">Today, 08:00</td><td data-k="Status"><span class="pill green">Ready</span></td></tr>
+              <tr class="clickable" data-toast="Purchase spend analysis — November 2026 (sample)"><td data-k="Report"><span class="cell-main">Purchase spend analysis</span><div class="cell-sub">Spend by category and vendor</div></td><td data-k="Module">Procurement</td><td data-k="Period">Nov 2026</td><td data-k="Updated">Today, 08:00</td><td data-k="Status"><span class="pill green">Ready</span></td></tr>
+              <tr class="clickable" data-toast="Profit & loss — year to date (sample)"><td data-k="Report"><span class="cell-main">Profit &amp; loss — YTD</span><div class="cell-sub">Revenue, COGS, expenses, net profit</div></td><td data-k="Module">Accounting</td><td data-k="Period">Jan–Nov 2026</td><td data-k="Updated">Yesterday</td><td data-k="Status"><span class="pill green">Ready</span></td></tr>
+              <tr class="clickable" data-toast="Stock valuation — moving average (sample)"><td data-k="Report"><span class="cell-main">Stock valuation</span><div class="cell-sub">Moving average value per warehouse</div></td><td data-k="Module">Inventory</td><td data-k="Period">Nov 2026</td><td data-k="Updated">Yesterday</td><td data-k="Status"><span class="pill green">Ready</span></td></tr>
+              <tr class="clickable" data-toast="Aging receivables — November 2026 (sample)"><td data-k="Report"><span class="cell-main">Aging receivables</span><div class="cell-sub">Overdue buckets per customer</div></td><td data-k="Module">Accounting</td><td data-k="Period">Nov 2026</td><td data-k="Updated">Yesterday</td><td data-k="Status"><span class="pill amber">5 overdue</span></td></tr>
+              <tr class="clickable" data-toast="Vendor performance scorecard (sample)"><td data-k="Report"><span class="cell-main">Vendor performance scorecard</span><div class="cell-sub">On-time delivery and quality rating</div></td><td data-k="Module">Procurement</td><td data-k="Period">Q4 2026</td><td data-k="Updated">Mon, 24 Nov</td><td data-k="Status"><span class="pill green">Ready</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======================= ANALYTICS ======================= -->
+      <section class="view" id="view-analytics" aria-label="Analytics">
+        <div class="controlbar">
+          <div class="crumb"><h1>Analytics</h1><span class="count">Trends &middot; November 2026</span></div>
+        </div>
+        <div class="op-grid">
+          <div class="panel op-card"><span class="lbl">Gross margin</span><span class="big">18,4%</span><span class="sub">Up from 16,9% last year</span></div>
+          <div class="panel op-card"><span class="lbl">On-time delivery</span><span class="big">91%</span><span class="sub">Vendors · 30-day average</span></div>
+          <div class="panel op-card"><span class="lbl">Order fulfilment</span><span class="big">94%</span><span class="sub">Lines delivered on time</span></div>
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-head"><h2>Monthly net profit (Rp jt)</h2></div>
+            <div class="chart" role="img" aria-label="Bar chart of monthly net profit, June to November 2026, rising from 412 to 566 million rupiah">
+              <svg viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <g stroke="var(--line-soft)"><line x1="34" y1="30" x2="540" y2="30"/><line x1="34" y1="75" x2="540" y2="75"/><line x1="34" y1="120" x2="540" y2="120"/><line x1="34" y1="165" x2="540" y2="165"/></g>
+                <g fill="var(--accent)" opacity="0.88">
+                  <rect x="66" y="100" width="46" height="65" rx="4"/><rect x="146" y="90" width="46" height="75" rx="4"/>
+                  <rect x="226" y="108" width="46" height="57" rx="4"/><rect x="306" y="76" width="46" height="89" rx="4"/>
+                  <rect x="386" y="84" width="46" height="81" rx="4"/><rect x="466" y="60" width="46" height="105" rx="4"/>
+                </g>
+                <g font-family="inherit" font-size="11.5" font-weight="700" fill="var(--ink-2)" text-anchor="middle">
+                  <text x="89" y="92">412</text><text x="169" y="82">468</text><text x="249" y="100">388</text>
+                  <text x="329" y="68">521</text><text x="409" y="76">490</text><text x="489" y="52">566</text>
+                </g>
+                <g font-family="inherit" font-size="11.5" fill="var(--muted)" text-anchor="middle">
+                  <text x="89" y="186">Jun</text><text x="169" y="186">Jul</text><text x="249" y="186">Aug</text>
+                  <text x="329" y="186">Sep</text><text x="409" y="186">Oct</text><text x="489" y="186">Nov</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>What changed this month</h2></div>
+            <ul class="activity">
+              <li><span class="ic">▲</span><div><div class="tx"><b>Sales +18%</b> — driven by steel plate and conveyor belt orders</div><div class="when">November 2026</div></div></li>
+              <li><span class="ic">▼</span><div><div class="tx"><b>Stock value −6%</b> — high shipments, 2 products out of stock</div><div class="when">November 2026</div></div></li>
+              <li><span class="ic">●</span><div><div class="tx"><b>RFQ savings Rp 96,3 jt</b> — from quotation comparison on 11 RFQs</div><div class="when">November 2026</div></div></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <p class="proto-foot">Prototype · Sample data only</p>
+    </main>
+
+    <div class="launcher" id="launcher" role="dialog" aria-modal="true" aria-label="All applications">
+      <div class="launcher-card">
+        <h2>All Applications</h2>
+        <p>Dashboards, Procurement, Inventory, Sales and Accounting are built in this prototype.</p>
+        <div class="app-grid" id="appGrid"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+    (function(){
+      var toastEl=document.getElementById('toast'),timer=null;
+      function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){toastEl.classList.remove('on')},2600);}
+      var views={overview:document.getElementById('view-overview'),reports:document.getElementById('view-reports'),analytics:document.getElementById('view-analytics')};
+      var navBtns=Array.prototype.slice.call(document.querySelectorAll('.topnav button'));
+      var mobileNav=document.getElementById('mobileNav');
+      function show(n){Object.keys(views).forEach(function(k){views[k].classList.toggle('on',k===n)});navBtns.forEach(function(b){b.classList.toggle('active',b.getAttribute('data-nav')===n)});if(mobileNav.value!==n)mobileNav.value=n;window.scrollTo({top:0});}
+      navBtns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-nav'))})});
+      mobileNav.addEventListener('change',function(){show(mobileNav.value)});
+      document.querySelectorAll('[data-toast]').forEach(function(el){el.addEventListener('click',function(){toast(el.getAttribute('data-toast'))})});
+      document.querySelectorAll('[data-goto-approvals]').forEach(function(el){el.addEventListener('click',function(){document.getElementById('approvalsPanel').scrollIntoView({behavior:'smooth',block:'center'})})});
+      var apps=[['Dashboards','#2e5f8a','D',null],['Procurement','#e07f2e','P','procurement.html'],['Inventory','#14705e','I','inventory.html'],['Sales','#ea580c','S','sales.html'],['Accounting','#2f6fb2','A','accounting.html'],['CRM','#c2507a','C',null],['Manufacturing','#4a4a9e','M',null],['Quality','#16697d','Q',null],['Maintenance','#85602a','Mt',null],['Projects','#3a7a41','Pj',null],['Fixed Assets','#6b5732','FA',null],['HR & Payroll','#a8542a','HR',null],['Cash & Bank','#1f5677','CB',null],['Tax','#9a7d12','Tx',null],['Reports & BI','#5468a8','R',null],['Settings','#4e4e56','St',null]];
+      var appGrid=document.getElementById('appGrid');
+      apps.forEach(function(a){
+        var b=document.createElement('button');b.className='app-tile'+(a[0]==='Dashboards'?' current':'');
+        var ic=document.createElement('span');ic.className='tile-ic';ic.style.background=a[1];ic.style.fontWeight='800';ic.style.fontSize='15px';ic.textContent=a[2];
+        var lb=document.createElement('span');lb.textContent=a[0];
+        b.appendChild(ic);b.appendChild(lb);
+        b.addEventListener('click',function(){launcher.classList.remove('on');if(a[3]){window.location.href=a[3]}else if(a[0]==='Dashboards'){show('overview')}else{toast(a[0]+' follows the same inside layout — Dashboards is the designed sample')}});
+        appGrid.appendChild(b);
+      });
+      var launcher=document.getElementById('launcher');
+      document.getElementById('appsBtn').addEventListener('click',function(){launcher.classList.add('on')});
+      launcher.addEventListener('click',function(e){if(e.target===launcher)launcher.classList.remove('on')});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape')launcher.classList.remove('on')});
+    })();
+    </script>
+    <script src="app.js"></script>
+  </body>
+</html>

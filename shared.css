@@ -1,0 +1,181 @@
+/* NexCore shared components — loaded by every prototype page.
+   Modal forms, notification center, dashboard shortcuts, alerts,
+   empty states, prototype footer. Uses the page's own CSS variables. */
+
+html, body { overflow-x: hidden; }
+img, svg, table { max-width: 100%; }
+
+/* ---------- Prototype footer ---------- */
+.proto-foot {
+  text-align: center; color: var(--muted); font-size: 11px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(--line);
+}
+
+/* ---------- Dashboard shortcuts ---------- */
+.shortcuts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.shortcut {
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  background: var(--surface); border: 1px solid var(--line-soft); border-radius: 12px;
+  box-shadow: var(--shadow); padding: 14px 16px; min-height: 64px;
+}
+.shortcut:hover { border-color: var(--accent); }
+.shortcut .sc-ic {
+  width: 38px; height: 38px; border-radius: 10px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-soft); color: var(--accent-strong);
+  font-size: 17px; font-weight: 800;
+}
+.shortcut b { display: block; font-size: 13.5px; font-weight: 700; }
+.shortcut span { display: block; font-size: 12px; color: var(--muted); }
+.shortcut .sc-go { margin-left: auto; color: var(--muted); font-size: 16px; }
+
+/* ---------- Pending approvals ---------- */
+.approvals { list-style: none; margin: 0; padding: 2px 18px 16px; }
+.approvals li {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 11px 0; border-bottom: 1px solid var(--line-soft);
+}
+.approvals li:last-child { border-bottom: 0; }
+.approvals .ap-main { flex: 1 1 220px; min-width: 0; }
+.approvals .ap-t { font-weight: 700; font-size: 13.5px; }
+.approvals .ap-s { color: var(--muted); font-size: 12.5px; }
+.approvals .ap-amt { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.approvals .ap-btns { display: flex; gap: 6px; }
+.approve-btn, .reject-btn {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 8px;
+  font-weight: 700; font-size: 12.5px; padding: 7px 12px; min-height: 34px;
+}
+.approve-btn { background: var(--accent); border-color: var(--accent); color: #fff; }
+.approve-btn:hover { background: var(--accent-strong); }
+.reject-btn:hover { border-color: var(--red); color: var(--red); }
+.approvals li.decided { opacity: .62; }
+.approvals li.decided .ap-btns { display: none; }
+.approvals .ap-done { font-weight: 700; font-size: 12.5px; color: var(--green); }
+
+/* ---------- Alert banners ---------- */
+.alert {
+  display: flex; gap: 12px; align-items: flex-start;
+  border-radius: 12px; padding: 13px 16px; margin-bottom: 16px;
+  font-size: 13.5px; line-height: 1.5;
+}
+.alert b { font-weight: 800; }
+.alert .alert-ic { font-size: 16px; line-height: 1.3; }
+.alert.amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-soft); }
+.alert.red { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-soft); }
+.alert.green { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-soft); }
+.alert .btn { margin-left: auto; flex: none; }
+
+/* ---------- Empty state ---------- */
+.empty-state { text-align: center; padding: 34px 16px; color: var(--muted); }
+.empty-state .es-ic { font-size: 26px; display: block; margin-bottom: 8px; }
+.empty-state b { display: block; color: var(--ink-2); font-size: 14px; margin-bottom: 2px; }
+.empty-state span { font-size: 13px; }
+
+/* ---------- Notification center ---------- */
+.bell-btn { position: relative; }
+.notif-count {
+  position: absolute; top: 2px; right: 2px; min-width: 17px; height: 17px;
+  padding: 0 4px; border-radius: 999px; background: #d84f35; color: #fff;
+  font-size: 10.5px; font-weight: 800; line-height: 17px; text-align: center;
+  border: 2px solid var(--surface); pointer-events: none;
+}
+.notif-panel {
+  position: fixed; top: 60px; right: 14px; z-index: 90; width: 360px; max-width: calc(100vw - 28px);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow-pop); display: none; overflow: hidden;
+}
+.notif-panel.on { display: block; }
+.notif-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px 10px;
+}
+.notif-head h3 { margin: 0; font-size: 14.5px; font-weight: 800; }
+.notif-head button {
+  border: 0; background: none; color: var(--accent-strong);
+  font-weight: 700; font-size: 12.5px; padding: 6px 4px;
+}
+.notif-list { list-style: none; margin: 0; padding: 0 8px 10px; max-height: 380px; overflow-y: auto; }
+.notif-list li {
+  display: flex; gap: 11px; padding: 11px 8px; border-radius: 10px; cursor: pointer;
+}
+.notif-list li:hover { background: var(--surface-2); }
+.notif-list li.unread { background: var(--accent-soft); }
+.notif-list li.unread:hover { filter: brightness(.98); }
+.notif-list .nt-ic {
+  width: 32px; height: 32px; border-radius: 9px; flex: none;
+  display: flex; align-items: center; justify-content: center; font-size: 15px;
+  background: var(--gray-soft); color: var(--ink-2);
+}
+.notif-list li.unread .nt-ic { background: var(--surface); color: var(--accent-strong); }
+.notif-list .nt-t { font-size: 13px; font-weight: 700; line-height: 1.4; }
+.notif-list .nt-s { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-top: 1px; }
+.notif-list .nt-w { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+/* ---------- Modal form ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 70; display: none;
+  background: rgba(18, 24, 21, .5); backdrop-filter: blur(3px);
+  padding: 24px 16px; overflow-y: auto;
+}
+.modal-backdrop.on { display: flex; align-items: flex-start; justify-content: center; }
+.modal {
+  width: 560px; max-width: 100%; margin: auto 0;
+  background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-pop);
+  padding: 22px 24px 24px;
+}
+.modal h2 { margin: 0 0 2px; font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+.modal .modal-sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+.modal .mfields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.modal .mfield.full { grid-column: 1 / -1; }
+.modal .mfield label {
+  display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 5px;
+}
+.modal .mfield label .req { color: var(--red); }
+.modal .mfield input, .modal .mfield select, .modal .mfield textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--surface-2); padding: 9px 11px; min-height: 40px;
+  outline: none; font-size: 13.5px; color: var(--ink);
+}
+.modal .mfield input:focus, .modal .mfield select:focus, .modal .mfield textarea:focus {
+  border-color: var(--accent); background: var(--surface);
+}
+.modal .mfield input.invalid, .modal .mfield select.invalid { border-color: var(--red); background: var(--red-soft); }
+.modal .mfield .err { display: none; color: var(--red); font-size: 12px; margin-top: 4px; font-weight: 600; }
+.modal .mfield.invalid .err { display: block; }
+.modal .mfield textarea { min-height: 72px; resize: vertical; }
+.modal .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.modal .modal-note { font-size: 12px; color: var(--muted); margin-top: 14px; }
+
+/* ---------- Toast (also defined in style.css / procurement inline CSS;
+   duplicated here so pages without it, e.g. Home, still show toasts) ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px);
+  background: var(--ink, #1d2622); color: var(--bg, #eef1ee); font-weight: 600; font-size: 13.5px;
+  padding: 11px 18px; border-radius: 10px; box-shadow: var(--shadow-pop, 0 24px 60px -20px rgba(15,30,25,.35));
+  opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 80;
+  max-width: calc(100vw - 32px); text-align: center;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Dashboard (dashboard.html) ---------- */
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+.kpi { padding: 18px 20px; }
+.kpi .lbl { color: var(--muted); font-weight: 700; font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; }
+.kpi .big { font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.kpi .sub { font-size: 12.5px; margin-top: 2px; }
+.kpi .up { color: var(--green); font-weight: 700; }
+.kpi .down { color: var(--red); font-weight: 700; }
+.legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+@media (max-width: 980px) {
+  .shortcuts { grid-template-columns: repeat(2, 1fr); }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  .modal .mfields { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .notif-panel { top: 56px; }
+}

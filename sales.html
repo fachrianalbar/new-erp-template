@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>try{if(!sessionStorage.getItem('nexcore_auth')&&!localStorage.getItem('nexcore_auth_remember')){location.replace('index.html')}}catch(e){}</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Sales — NexCore ERP Prototype</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="shared.css" />
+<style>
+  :root{ --accent:#c05621; --accent-strong:#9c4221; --accent-soft:#fdefe2; }
+  @media (prefers-color-scheme: dark){ :root{ --accent:#f08a4b; --accent-strong:#f6a06b; --accent-soft:#3a2413; } }
+  .module-badge{ background:linear-gradient(145deg,#f2a93b,#b45f06); box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 10px -4px rgba(180,95,6,.7); }
+</style>
+</head>
+<body data-module="sales">
+<header class="topbar">
+  <button class="apps-btn" id="appsBtn" aria-label="Open app launcher" title="All apps">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+  </button>
+  <span class="module-mark">
+    <span class="module-badge" aria-hidden="true">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+    </span>
+    <span class="module-name">Sales</span>
+  </span>
+  <nav class="topnav" aria-label="Sales sections">
+    <button data-nav="overview" class="active">Overview</button>
+    <button data-nav="orders">Sales Orders</button>
+    <button data-nav="customers">Customers</button>
+    <button data-nav="form">Order Detail</button>
+  </nav>
+  <a class="btn ghost" href="home.html" style="margin-left:auto" title="Back to Home grid">&#8592; Home</a>
+  <div class="topbar-right">
+    <button class="icon-btn" aria-label="Notifications">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+    </button>
+    <button class="avatar" aria-label="Account: Fachrian Albar" data-toast="Signed in as Fachrian Albar">FA</button>
+  </div>
+</header>
+
+<main class="page">
+  <p style="margin:0 0 14px;color:var(--muted);font-size:12px;letter-spacing:.05em;text-transform:uppercase;font-weight:700">Prototype &middot; Sample data only &mdash; no real sales figures</p>
+
+  <!-- ======================= OVERVIEW ======================= -->
+  <section class="view on" id="view-overview" aria-label="Sales overview">
+    <div class="controlbar"><div class="crumb"><h1>Overview</h1></div></div>
+    <div class="op-grid">
+      <div class="panel op-card">
+        <span class="lbl">Quotations open</span><span class="big">16</span>
+        <span class="sub">Total value Rp 1,28 M &middot; 4 expiring this week</span>
+        <span class="act"><button data-goto="orders">Open orders</button></span>
+      </div>
+      <div class="panel op-card">
+        <span class="lbl">Orders to deliver</span><span class="big">7</span>
+        <span class="sub">2 partially delivered &middot; 1 late</span>
+        <span class="act"><button data-goto="orders">Open orders</button></span>
+      </div>
+      <div class="panel op-card">
+        <span class="lbl">Invoices unpaid</span><span class="big">Rp 348 jt</span>
+        <span class="sub">5 overdue &middot; oldest 18 days</span>
+        <span class="act"><button data-goto="customers">Open customers</button></span>
+      </div>
+    </div>
+    <div class="shortcuts" aria-label="Module shortcuts">
+      <button class="shortcut" type="button" data-form="salesorder">
+        <span class="sc-ic">＋</span><span><b>New Sales Order</b><span>Quotation → order → delivery</span></span><span class="sc-go">›</span>
+      </button>
+      <button class="shortcut" type="button" data-goto="orders">
+        <span class="sc-ic">▣</span><span><b>Sales Orders</b><span>6 records · 1 late</span></span><span class="sc-go">›</span>
+      </button>
+      <button class="shortcut" type="button" data-goto="customers">
+        <span class="sc-ic">◉</span><span><b>Customers</b><span>5 active · 1 over limit</span></span><span class="sc-go">›</span>
+      </button>
+      <button class="shortcut" type="button" data-form="customer">
+        <span class="sc-ic">＋</span><span><b>New Customer</b><span>Terms & credit limit</span></span><span class="sc-go">›</span>
+      </button>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-head"><h2>Sales per month</h2><button class="link" data-goto="orders">All orders</button></div>
+        <div class="chart" role="img" aria-label="Bar chart of sales per month, June to November 2026">
+          <svg viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g stroke="var(--line-soft)"><line x1="34" y1="30" x2="540" y2="30"/><line x1="34" y1="75" x2="540" y2="75"/><line x1="34" y1="120" x2="540" y2="120"/><line x1="34" y1="165" x2="540" y2="165"/></g>
+            <g fill="var(--accent)" opacity="0.88">
+              <rect x="66" y="96" width="46" height="69" rx="4"/><rect x="146" y="84" width="46" height="81" rx="4"/>
+              <rect x="226" y="104" width="46" height="61" rx="4"/><rect x="306" y="72" width="46" height="93" rx="4"/>
+              <rect x="386" y="64" width="46" height="101" rx="4"/><rect x="466" y="48" width="46" height="117" rx="4"/>
+            </g>
+            <g font-family="inherit" font-size="11.5" font-weight="700" fill="var(--ink-2)" text-anchor="middle">
+              <text x="89" y="88">2,1</text><text x="169" y="76">2,4</text><text x="249" y="96">1,9</text>
+              <text x="329" y="64">2,8</text><text x="409" y="56">3,1</text><text x="489" y="40">4,3</text>
+            </g>
+            <g font-family="inherit" font-size="11.5" fill="var(--muted)" text-anchor="middle">
+              <text x="89" y="186">Jun</text><text x="169" y="186">Jul</text><text x="249" y="186">Aug</text>
+              <text x="329" y="186">Sep</text><text x="409" y="186">Oct</text><text x="489" y="186">Nov</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Latest activity</h2></div>
+        <ul class="activity">
+          <li><span class="ic">&#10003;</span><div><div class="tx"><b>Dewi Lestari</b> — Quotation QT/2026/0211 accepted by PT Maju Bersama</div><div class="when">Today, 10:02</div></div></li>
+          <li><span class="ic">&#8594;</span><div><div class="tx"><b>System</b> — Delivery DN/2026/0334 shipped for SO/2026/0042</div><div class="when">Yesterday, 15:20</div></div></li>
+          <li><span class="ic">!</span><div><div class="tx"><b>System</b> — Customer PT Sinar Abadi exceeded credit limit on SO/2026/0040</div><div class="when">Mon, 24 Nov</div></div></li>
+        </ul>
+      </div>
+    </div>
+      <div class="panel" style="margin-top:16px">
+      <div class="panel-head"><h2>Pending approvals</h2><span class="pill amber" data-pending-count>3 pending</span></div>
+      <ul class="approvals">
+      <li>
+        <div class="ap-main"><div class="ap-t">SO/2026/0040 — release credit hold</div><div class="ap-s">Sales · CV Cahaya Timur · over credit limit</div></div>
+        <span class="ap-amt">Rp 158,2 jt</span>
+        <span class="ap-btns"><button class="approve-btn" type="button" data-approve>Approve</button><button class="reject-btn" type="button" data-reject>Reject</button></span>
+      </li>
+      <li>
+        <div class="ap-main"><div class="ap-t">QT/2026/0213 — approve 10% discount</div><div class="ap-s">Sales · PT Delta Jaya · above standard discount</div></div>
+        <span class="ap-amt">—</span>
+        <span class="ap-btns"><button class="approve-btn" type="button" data-approve>Approve</button><button class="reject-btn" type="button" data-reject>Reject</button></span>
+      </li>
+      <li>
+        <div class="ap-main"><div class="ap-t">SO/2026/0041 — approve partial delivery</div><div class="ap-s">Sales · PT Sinar Abadi · delivery was due 26 Nov</div></div>
+        <span class="ap-amt">Rp 312,8 jt</span>
+        <span class="ap-btns"><button class="approve-btn" type="button" data-approve>Approve</button><button class="reject-btn" type="button" data-reject>Reject</button></span>
+      </li>
+      </ul>
+    </div>
+</section>
+
+  <!-- ======================= ORDERS ======================= -->
+  <section class="view" id="view-orders" aria-label="Sales orders">
+    <div class="controlbar">
+      <div class="crumb"><h1>Sales Orders</h1><span class="count">6 records &middot; sample</span></div>
+      <button class="btn primary" data-form="salesorder">+ New</button>
+      <div class="searchbox">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="orderSearch" data-search-table="orderTable" placeholder="Search order, customer…" aria-label="Search sales orders" />
+      </div>
+    </div>
+    <div class="panel">
+      <table class="grid" id="orderTable">
+        <thead><tr><th>Reference</th><th>Customer</th><th>Order date</th><th>Delivery</th><th class="num">Total</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr class="clickable" data-open-order="SO/2026/0042"><td data-k="Reference"><span class="ref">SO/2026/0042</span></td><td data-k="Customer"><span class="cell-main">PT Maju Bersama</span><div class="cell-sub">Jakarta &middot; Net 30</div></td><td data-k="Order date">25 Nov 2026</td><td data-k="Delivery">02 Dec 2026</td><td class="num" data-k="Total">Rp 486,5 jt</td><td data-k="Status"><span class="pill blue">Confirmed</span></td></tr>
+          <tr class="clickable" data-open-order="SO/2026/0041"><td data-k="Reference"><span class="ref">SO/2026/0041</span></td><td data-k="Customer"><span class="cell-main">PT Sinar Abadi</span><div class="cell-sub">Surabaya &middot; Net 14</div></td><td data-k="Order date">24 Nov 2026</td><td data-k="Delivery"><span class="late">26 Nov 2026 · late</span></td><td class="num" data-k="Total">Rp 312,8 jt</td><td data-k="Status"><span class="pill amber">Partially delivered</span></td></tr>
+          <tr class="clickable" data-open-order="SO/2026/0040"><td data-k="Reference"><span class="ref">SO/2026/0040</span></td><td data-k="Customer"><span class="cell-main">CV Cahaya Timur</span><div class="cell-sub">Bekasi &middot; Net 30</div></td><td data-k="Order date">22 Nov 2026</td><td data-k="Delivery">29 Nov 2026</td><td class="num" data-k="Total">Rp 158,2 jt</td><td data-k="Status"><span class="pill gold">Credit hold</span></td></tr>
+          <tr class="clickable" data-open-order="SO/2026/0039"><td data-k="Reference"><span class="ref">SO/2026/0039</span></td><td data-k="Customer"><span class="cell-main">PT Maju Bersama</span><div class="cell-sub">Jakarta &middot; Net 30</div></td><td data-k="Order date">20 Nov 2026</td><td data-k="Delivery">24 Nov 2026</td><td class="num" data-k="Total">Rp 274,6 jt</td><td data-k="Status"><span class="pill green">Done</span></td></tr>
+          <tr class="clickable" data-open-order="SO/2026/0038"><td data-k="Reference"><span class="ref">SO/2026/0038</span></td><td data-k="Customer"><span class="cell-main">PT Delta Jaya</span><div class="cell-sub">Tangerang &middot; COD</div></td><td data-k="Order date">19 Nov 2026</td><td data-k="Delivery">21 Nov 2026</td><td class="num" data-k="Total">Rp 96,4 jt</td><td data-k="Status"><span class="pill green">Done</span></td></tr>
+          <tr class="clickable" data-open-order="SO/2026/0037"><td data-k="Reference"><span class="ref">SO/2026/0037</span></td><td data-k="Customer"><span class="cell-main">PT Sinar Abadi</span><div class="cell-sub">Surabaya &middot; Net 14</div></td><td data-k="Order date">18 Nov 2026</td><td data-k="Delivery">—</td><td class="num" data-k="Total">Rp 64,0 jt</td><td data-k="Status"><span class="pill gray">Quotation</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:12.5px;margin:12px 2px 0">Click a row to open the order detail. Credit check and stock availability (ATP) run automatically before confirmation.</p>
+  </section>
+
+  <!-- ======================= CUSTOMERS ======================= -->
+  <section class="view" id="view-customers" aria-label="Customers">
+    <div class="controlbar"><div class="crumb"><h1>Customers</h1><span class="count">5 active &middot; sample</span></div>
+    <button class="btn primary" data-form="customer">+ New Customer</button><div class="searchbox">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" data-search-table="customerTable" placeholder="Search customers…" aria-label="Search customers" />
+      </div></div>
+    <div class="panel">
+      <table class="grid" id="customerTable">
+        <thead><tr><th>Customer</th><th>City</th><th>Payment terms</th><th class="num">Credit limit</th><th class="num">Receivables</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td data-k="Customer"><span class="cell-main">PT Maju Bersama</span><div class="cell-sub">majubersama.co.id</div></td><td data-k="City">Jakarta</td><td data-k="Terms">Net 30</td><td class="num" data-k="Limit">Rp 1,5 M</td><td class="num" data-k="Receivables">Rp 486,5 jt</td><td data-k="Status"><span class="pill green">Good standing</span></td></tr>
+          <tr><td data-k="Customer"><span class="cell-main">PT Sinar Abadi</span><div class="cell-sub">sinarabadi.com</div></td><td data-k="City">Surabaya</td><td data-k="Terms">Net 14</td><td class="num" data-k="Limit">Rp 800 jt</td><td class="num" data-k="Receivables">Rp 812,4 jt</td><td data-k="Status"><span class="pill gold">Over limit</span></td></tr>
+          <tr><td data-k="Customer"><span class="cell-main">CV Cahaya Timur</span><div class="cell-sub">cahayatimur.id</div></td><td data-k="City">Bekasi</td><td data-k="Terms">Net 30</td><td class="num" data-k="Limit">Rp 500 jt</td><td class="num" data-k="Receivables">Rp 158,2 jt</td><td data-k="Status"><span class="pill green">Good standing</span></td></tr>
+          <tr><td data-k="Customer"><span class="cell-main">PT Delta Jaya</span><div class="cell-sub">deltajaya.co.id</div></td><td data-k="City">Tangerang</td><td data-k="Terms">COD</td><td class="num" data-k="Limit">—</td><td class="num" data-k="Receivables">Rp 0</td><td data-k="Status"><span class="pill green">Good standing</span></td></tr>
+          <tr><td data-k="Customer"><span class="cell-main">PT Nusantara Steel</span><div class="cell-sub">nusantarasteel.id</div></td><td data-k="City">Cikarang</td><td data-k="Terms">Net 30</td><td class="num" data-k="Limit">Rp 2,0 M</td><td class="num" data-k="Receivables">Rp 96,0 jt</td><td data-k="Status"><span class="pill blue">New</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======================= ORDER DETAIL ======================= -->
+  <section class="view" id="view-form" aria-label="Sales order detail">
+    <div class="controlbar">
+      <div class="crumb"><button class="back" id="backToList" style="display:inline-flex">&#8592; Sales Orders</button></div>
+      <div class="statusbar" style="flex:1 1 420px" role="list" aria-label="Order status">
+        <span class="step done" role="listitem">Quotation</span>
+        <span class="step done" role="listitem">Sales Order</span>
+        <span class="step now" role="listitem">Delivery</span>
+        <span class="step" role="listitem">Invoicing</span>
+        <span class="step" role="listitem">Paid</span>
+      </div>
+    </div>
+    <div class="form-head">
+      <div class="titles">
+        <h1>SO/2026/0042</h1>
+        <div class="sub">PT Maju Bersama &middot; Quotation QT/2026/0211 accepted 24 Nov 2026 &middot; Salesperson: Dewi Lestari</div>
+      </div>
+      <div class="form-actions">
+        <button class="btn" data-toast="Delivery note DN/2026/0334 opened">Delivery Note</button>
+        <button class="btn primary" id="invoiceBtn">Create Invoice</button>
+      </div>
+    </div>
+    <div class="form-layout">
+      <div>
+        <div class="panel sheet">
+          <div class="fields">
+            <div class="field"><div class="k">Customer</div><div class="v">PT Maju Bersama</div></div>
+            <div class="field"><div class="k">Order date</div><div class="v">25 Nov 2026</div></div>
+            <div class="field"><div class="k">Payment terms</div><div class="v">Net 30 &middot; Credit check passed</div></div>
+            <div class="field"><div class="k">Delivery to</div><div class="v">Warehouse Maju Bersama — Jakarta</div></div>
+            <div class="field"><div class="k">Pricelist</div><div class="v">Wholesale 2026 &middot; 5% discount applied</div></div>
+            <div class="field"><div class="k">Delivery status</div><div class="v">Partially delivered — 60% shipped</div></div>
+          </div>
+          <h3 class="sec">Order lines</h3>
+          <div style="overflow-x:auto">
+            <table class="lines">
+              <thead><tr><th>Product</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Discount</th><th class="num">Amount</th></tr></thead>
+              <tbody>
+                <tr><td><b>Steel plate SS400</b> · 12 mm</td><td class="num">80</td><td class="num">Rp 2,4 jt</td><td class="num">5%</td><td class="num">Rp 182,4 jt</td></tr>
+                <tr><td><b>Hydraulic hose</b> · 2SN DN25</td><td class="num">200</td><td class="num">Rp 485 rb</td><td class="num">5%</td><td class="num">Rp 92,2 jt</td></tr>
+                <tr><td><b>Conveyor belt 800 mm</b> · per meter</td><td class="num">120</td><td class="num">Rp 1,6 jt</td><td class="num">0%</td><td class="num">Rp 192,0 jt</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="totals">
+            <table>
+              <tr><td>Untaxed amount</td><td class="num">Rp 466,6 jt</td></tr>
+              <tr><td>VAT 11%</td><td class="num">Rp 51,3 jt</td></tr>
+              <tr><td>Discount</td><td class="num">− Rp 31,4 jt</td></tr>
+              <tr class="grand"><td>Total</td><td class="num">Rp 486,5 jt</td></tr>
+            </table>
+          </div>
+          <p style="color:var(--muted);font-size:12.5px;margin:14px 0 0">Delivery posts COGS and reduces stock in Inventory; invoicing creates the receivable and VAT output in Accounting automatically.</p>
+        </div>
+      </div>
+      <aside class="panel chatter" aria-label="Activity">
+        <h3>Activity</h3>
+        <ul class="thread" id="thread">
+          <li><span class="mini-avatar" style="background:#c2507a">DL</span><div><div class="tx"><span class="who">Dewi Lestari</span> — Customer accepted the quotation, order confirmed.</div><div class="when">24 Nov, 17:10</div></div></li>
+          <li><span class="mini-avatar" style="background:#8a94a6">SY</span><div><div class="tx"><span class="who">System</span> — Delivery DN/2026/0334 shipped (60% of lines).</div><div class="when">Yesterday, 15:20</div></div></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+      <p class="proto-foot">Prototype · Sample data only</p>
+</main>
+
+<div class="launcher" id="launcher" role="dialog" aria-modal="true" aria-label="All applications">
+  <div class="launcher-card">
+    <h2>All Applications</h2>
+    <p>Procurement, Inventory, Sales and Accounting are built in this prototype. Other modules follow the same layout pattern.</p>
+    <div class="app-grid" id="appGrid"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toastEl=document.getElementById('toast'),timer=null;
+  function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){toastEl.classList.remove('on')},2600);}
+  var views={overview:document.getElementById('view-overview'),orders:document.getElementById('view-orders'),customers:document.getElementById('view-customers'),form:document.getElementById('view-form')};
+  var navBtns=Array.prototype.slice.call(document.querySelectorAll('.topnav button'));
+  function show(n){Object.keys(views).forEach(function(k){views[k].classList.toggle('on',k===n)});var nav=n==='form'?'form':n;navBtns.forEach(function(b){b.classList.toggle('active',b.getAttribute('data-nav')===nav)});window.scrollTo({top:0});}
+  navBtns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-nav'))})});
+  document.querySelectorAll('[data-goto]').forEach(function(el){el.addEventListener('click',function(){show(el.getAttribute('data-goto'))})});
+  document.querySelectorAll('[data-toast]').forEach(function(el){el.addEventListener('click',function(){toast(el.getAttribute('data-toast'))})});
+  document.getElementById('backToList').addEventListener('click',function(){show('orders')});
+  document.querySelectorAll('[data-open-order]').forEach(function(el){el.addEventListener('click',function(){show('form')})});
+  var s=document.getElementById('orderSearch');
+  s.addEventListener('input',function(){var q=s.value.trim().toLowerCase();document.querySelectorAll('#orderTable tbody tr').forEach(function(r){r.style.display=!q||r.textContent.toLowerCase().indexOf(q)!==-1?'':'none'})});
+  var invBtn=document.getElementById('invoiceBtn');
+  invBtn.addEventListener('click',function(){
+    invBtn.disabled=true;invBtn.textContent='INV/2026/0188 Created';
+    var li=document.createElement('li');
+    li.innerHTML='<span class="mini-avatar" style="background:#8a94a6">SY</span><div><div class="tx"><span class="who">System</span> — Invoice INV/2026/0188 created (Rp 486,5 jt incl. VAT 11%). Receivable posted to Accounting.</div><div class="when">Just now</div></div>';
+    document.getElementById('thread').insertBefore(li,document.getElementById('thread').firstChild);
+    toast('Invoice INV/2026/0188 created');
+  });
+  var apps=[['Procurement','#e07f2e','P','procurement.html'],['Inventory','#14705e','I','inventory.html'],['Sales','#ea580c','S',null],['Accounting','#2f6fb2','A','accounting.html'],['CRM','#c2507a','C',null],['Manufacturing','#4a4a9e','M',null],['Quality','#16697d','Q',null],['Maintenance','#85602a','Mt',null],['Projects','#3a7a41','Pj',null],['Fixed Assets','#6b5732','FA',null],['HR & Payroll','#a8542a','HR',null],['Cash & Bank','#1f5677','CB',null],['Tax','#9a7d12','Tx',null],['Reports & BI','#5468a8','R',null],['Settings','#4e4e56','St',null],['Dashboards','#2e5f8a','D',null],['Budget & Control','#657d1e','B',null]];
+  var appGrid=document.getElementById('appGrid');
+  apps.forEach(function(a){
+    var b=document.createElement('button');b.className='app-tile'+(a[0]==='Sales'?' current':'');
+    var ic=document.createElement('span');ic.className='tile-ic';ic.style.background=a[1];ic.style.fontWeight='800';ic.style.fontSize='15px';ic.textContent=a[2];
+    var lb=document.createElement('span');lb.textContent=a[0];
+    b.appendChild(ic);b.appendChild(lb);
+    b.addEventListener('click',function(){launcher.classList.remove('on');if(a[3]){window.location.href=a[3]}else if(a[0]==='Sales'){show('overview')}else{toast(a[0]+' follows the same inside layout — Sales is the designed sample')}});
+    appGrid.appendChild(b);
+  });
+  var launcher=document.getElementById('launcher');
+  document.getElementById('appsBtn').addEventListener('click',function(){launcher.classList.add('on')});
+  launcher.addEventListener('click',function(e){if(e.target===launcher)launcher.classList.remove('on')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')launcher.classList.remove('on')});
+})();
+</script>
+<script src="app.js"></script>
+</body>
+</html>

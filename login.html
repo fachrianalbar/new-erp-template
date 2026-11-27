@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>NexCore ERP — Sign in</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    color-scheme:light;
+    --bg:#eef0ec;
+    --bg-tint:#e6eae3;
+    --surface:#ffffff;
+    --surface-2:#f7f7f4;
+    --ink:#1c1c1e;
+    --ink-2:#55565a;
+    --ink-3:#8e8e93;
+    --line:#e4e4df;
+    --accent:#714b67;
+    --accent-dark:#5d3a54;
+    --danger:#c0392b;
+    --shadow:0 1px 2px rgba(28,28,30,.04),0 12px 32px -12px rgba(28,28,30,.14),0 32px 64px -32px rgba(28,28,30,.12);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      color-scheme:dark;
+      --bg:#101011;
+      --bg-tint:#141416;
+      --surface:#1d1d1f;
+      --surface-2:#232325;
+      --ink:#f2f2f3;
+      --ink-2:#b9b9bd;
+      --ink-3:#7c7c82;
+      --line:#2d2d30;
+      --accent:#c9a0b8;
+      --accent-dark:#d8b3c6;
+      --danger:#e57373;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 40px -16px rgba(0,0,0,.6);
+    }
+  }
+  body{
+    margin:0;color:var(--ink);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(720px 340px at 12% -60px, rgba(113,75,103,.10), transparent 62%),
+      radial-gradient(760px 380px at 88% -40px, rgba(46,125,111,.09), transparent 62%),
+      linear-gradient(180deg,var(--bg-tint),var(--bg) 240px);
+    background-color:var(--bg);
+    min-height:100vh;min-height:100dvh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:24px 16px;
+  }
+  button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+  input{font:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+  /* ---- Compact two-panel shell ---- */
+  .shell{
+    width:100%;max-width:780px;
+    display:grid;grid-template-columns:290px 1fr;
+    background:var(--surface);
+    border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+
+  /* ---- Left: brand only — logo, name, one tagline ---- */
+  .info{
+    position:relative;color:#fff;
+    padding:28px 26px 22px;
+    display:flex;flex-direction:column;
+    background:
+      radial-gradient(120% 90% at 18% 0%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 46%),
+      linear-gradient(165deg,#8a5d7d 0%,#714b67 46%,#4e2f46 100%);
+  }
+  .info::after{
+    content:"";position:absolute;inset:auto -70px -110px auto;width:220px;height:220px;border-radius:50%;
+    background:rgba(255,255,255,.06);pointer-events:none;
+  }
+  .info .mark{
+    width:46px;height:46px;border-radius:13px;flex:none;position:relative;
+    display:grid;place-items:center;color:#fff;
+    font-size:22px;font-weight:800;letter-spacing:-.02em;
+    background:rgba(255,255,255,.16);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 2px 2px rgba(255,255,255,.25),0 10px 18px -8px rgba(0,0,0,.4);
+  }
+  .info h1{margin:16px 0 2px;font-size:20px;font-weight:700;letter-spacing:-.02em}
+  .info h1 span{font-weight:400;opacity:.85}
+  .info .company{margin:0 0 12px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+  .info .tagline{margin:0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.92)}
+  .info .foot{
+    margin-top:auto;padding-top:16px;
+    font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);
+  }
+
+  /* ---- Right: compact form, floating labels ---- */
+  .login{padding:26px 30px 24px;display:flex;flex-direction:column;justify-content:center}
+  .login h2{margin:0 0 18px;font-size:18px;font-weight:650;letter-spacing:-.02em}
+
+  form{display:grid;gap:12px}
+  .field{position:relative}
+  .control{
+    position:relative;
+    display:flex;align-items:center;gap:8px;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
+    padding:0 12px;height:44px;transition:border-color .15s ease,background .15s ease;
+  }
+  .control:focus-within{border-color:#c3aebe;background:var(--surface)}
+  .control.invalid{border-color:var(--danger)}
+  .control input{flex:1;min-width:0;border:0;background:none;outline:none;color:var(--ink);font-size:14px;height:100%;padding-top:2px}
+  .control input::placeholder{color:transparent}
+  .control svg{flex:none;color:var(--ink-3)}
+  .field label{
+    position:absolute;left:38px;top:50%;transform:translateY(-50%);
+    font-size:14px;color:var(--ink-3);pointer-events:none;z-index:1;
+    background:var(--surface-2);padding:0 4px;border-radius:4px;
+    transition:top .15s ease,font-size .15s ease,color .15s ease,background .15s ease;
+  }
+  .control:focus-within label,
+  .control.filled label,
+  .control:has(input:not(:placeholder-shown)) label{
+    top:0;font-size:11px;color:var(--accent);background:var(--surface);
+  }
+  .eye{width:30px;height:30px;display:grid;place-items:center;border-radius:7px;color:var(--ink-3);flex:none}
+  .eye:hover{background:var(--surface-2);color:var(--ink-2)}
+
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px}
+  .remember{display:flex;align-items:center;gap:7px;color:var(--ink-2);cursor:pointer;user-select:none}
+  .remember input{accent-color:var(--accent);width:15px;height:15px;margin:0;cursor:pointer}
+  .forgot{color:var(--accent);text-decoration:none;font-weight:550;white-space:nowrap}
+  .forgot:hover{text-decoration:underline}
+
+  .error{display:none;font-size:12.5px;color:var(--danger);background:rgba(192,57,43,.07);border:1px solid rgba(192,57,43,.25);border-radius:9px;padding:8px 11px}
+  .error.on{display:block}
+  .hint{display:none;font-size:12.5px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+  .hint.on{display:block}
+
+  .submit{
+    height:42px;border-radius:10px;background:var(--accent);color:#fff;
+    font-size:14px;font-weight:650;letter-spacing:-.01em;
+    box-shadow:0 8px 18px -6px rgba(113,75,103,.55),inset 0 1px 0 rgba(255,255,255,.25);
+    transition:filter .15s ease,transform .1s ease;
+  }
+  .submit:hover{filter:brightness(1.07)}
+  .submit:active{transform:translateY(1px)}
+  .submit:disabled{opacity:.65;cursor:wait;transform:none}
+
+  .demo{text-align:center;font-size:12.5px;color:var(--ink-3)}
+  .demo button{color:var(--accent);font-weight:600;text-decoration:none;padding:0}
+  .demo button:hover{text-decoration:underline}
+
+  /* ---- Stacked on mobile ---- */
+  @media (max-width:700px){
+    .shell{grid-template-columns:1fr;max-width:420px}
+    .info{padding:22px 22px 18px}
+    .info .foot{padding-top:12px}
+    .login{padding:22px 20px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<main class="shell">
+  <!-- Left: brand only -->
+  <section class="info" aria-label="NexCore ERP">
+    <div class="mark" aria-hidden="true">N</div>
+    <h1>NexCore <span>ERP</span></h1>
+    <p class="company">PT Nusantara Industries</p>
+    <p class="tagline">One workspace for your whole business.</p>
+    <p class="foot">Prototype &middot; Sample data only</p>
+  </section>
+
+  <!-- Right: sign in -->
+  <section class="login" aria-label="Sign in">
+    <h2>Welcome back</h2>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <div class="control" id="emailWrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <input id="email" name="email" type="email" placeholder=" " autocomplete="username" autofocus />
+          <label for="email">Email</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="control" id="passwordWrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input id="password" name="password" type="password" placeholder=" " autocomplete="current-password" />
+          <label for="password">Password</label>
+          <button class="eye" type="button" id="togglePw" aria-label="Show password">
+            <svg id="eyeOpen" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="eyeClosed" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <p class="error" id="error" role="alert"></p>
+      <p class="hint" id="hint">Demo only — contact your administrator to reset your password.</p>
+
+      <div class="row">
+        <label class="remember"><input type="checkbox" id="remember" /> Remember me</label>
+        <a class="forgot" href="#" id="forgot">Forgot password?</a>
+      </div>
+
+      <button class="submit" type="submit" id="submitBtn">Sign in</button>
+
+      <p class="demo">Just exploring? <button type="button" id="demoBtn">Use demo account</button></p>
+    </form>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var KEY_SESSION = 'nexcore_auth';
+  var KEY_REMEMBER = 'nexcore_auth_remember';
+  var DEMO_EMAIL = 'demo@nexcore.id';
+  var DEMO_PASSWORD = 'demo1234';
+
+  /* Already signed in? Skip straight to Home. */
+  try {
+    if (sessionStorage.getItem(KEY_SESSION) || localStorage.getItem(KEY_REMEMBER)) {
+      window.location.replace('home.html');
+      return;
+    }
+  } catch (e) {}
+
+  var form = document.getElementById('loginForm');
+  var email = document.getElementById('email');
+  var password = document.getElementById('password');
+  var emailWrap = document.getElementById('emailWrap');
+  var passwordWrap = document.getElementById('passwordWrap');
+  var errorEl = document.getElementById('error');
+  var hintEl = document.getElementById('hint');
+  var submitBtn = document.getElementById('submitBtn');
+  var remember = document.getElementById('remember');
+
+  function showError(msg, field) {
+    errorEl.textContent = msg;
+    errorEl.classList.add('on');
+    if (field === 'email') emailWrap.classList.add('invalid');
+    if (field === 'password') passwordWrap.classList.add('invalid');
+  }
+  function clearError() {
+    errorEl.classList.remove('on');
+    emailWrap.classList.remove('invalid');
+    passwordWrap.classList.remove('invalid');
+  }
+  function syncFilled(input, wrap) {
+    wrap.classList.toggle('filled', input.value.length > 0);
+  }
+  [email, password].forEach(function (el) {
+    el.addEventListener('input', function () {
+      clearError();
+      syncFilled(el, el === email ? emailWrap : passwordWrap);
+    });
+  });
+
+  /* Show / hide password */
+  var togglePw = document.getElementById('togglePw');
+  var eyeOpen = document.getElementById('eyeOpen');
+  var eyeClosed = document.getElementById('eyeClosed');
+  togglePw.addEventListener('click', function () {
+    var show = password.type === 'password';
+    password.type = show ? 'text' : 'password';
+    eyeOpen.style.display = show ? 'none' : '';
+    eyeClosed.style.display = show ? '' : 'none';
+    togglePw.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    password.focus();
+  });
+
+  /* Forgot password — demo note only, no backend. */
+  document.getElementById('forgot').addEventListener('click', function (e) {
+    e.preventDefault();
+    hintEl.classList.add('on');
+  });
+
+  /* Demo account — fills the form, user still taps Sign in. */
+  document.getElementById('demoBtn').addEventListener('click', function () {
+    email.value = DEMO_EMAIL;
+    password.value = DEMO_PASSWORD;
+    hintEl.classList.remove('on');
+    clearError();
+    syncFilled(email, emailWrap);
+    syncFilled(password, passwordWrap);
+    submitBtn.focus();
+  });
+
+  /* Demo sign-in: any filled email + password is accepted. */
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearError();
+    hintEl.classList.remove('on');
+    var em = email.value.trim();
+    var pw = password.value;
+    if (!em) { showError('Please enter your email address.', 'email'); email.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { showError('Please enter a valid email address.', 'email'); email.focus(); return; }
+    if (!pw) { showError('Please enter your password.', 'password'); password.focus(); return; }
+    if (pw.length < 6) { showError('Password must be at least 6 characters.', 'password'); password.focus(); return; }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Signing in…';
+    setTimeout(function () {
+      try {
+        if (remember.checked) {
+          localStorage.setItem(KEY_REMEMBER, '1');
+          sessionStorage.setItem(KEY_SESSION, '1');
+        } else {
+          sessionStorage.setItem(KEY_SESSION, '1');
+        }
+      } catch (err) {}
+      window.location.href = 'home.html';
+    }, 700);
+  });
+})();
+</script>
+</body>
+</html>
