@@ -5,7 +5,62 @@
 (function () {
   'use strict';
 
-  /* ---------------- Toast ---------------- */
+  
+/* ---------------- Theme (dark / light) ----------------
+   Manual toggle in the topbar (moon / sun). Choice is saved in
+   localStorage under 'nexcore_theme'; with no saved choice the
+   theme is always light (OS preference is not used). The <head> boot
+   script applies the choice before first paint; this module only
+   renders the button and handles clicks. */
+(function () {
+  'use strict';
+  var KEY = 'nexcore_theme';
+  var MOON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  var SUN = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+  function current() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+  function paint() {
+    var dark = current() === 'dark';
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.innerHTML = dark ? SUN : MOON;
+      btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      btn.setAttribute('title', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    });
+  }
+  function setTheme(mode) {
+    try { localStorage.setItem(KEY, mode); } catch (e) {}
+    document.documentElement.setAttribute('data-theme', mode);
+    paint();
+  }
+  window.NexTheme = {
+    get: current,
+    set: setTheme,
+    toggle: function () { setTheme(current() === 'dark' ? 'light' : 'dark'); }
+  };
+  function inject() {
+    var bar = document.querySelector('.topbar-right');
+    if (!bar) { paint(); return; }
+    if (!bar.querySelector('[data-theme-toggle]')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'icon-btn theme-toggle';
+      btn.setAttribute('data-theme-toggle', '1');
+      btn.addEventListener('click', function () { window.NexTheme.toggle(); });
+      var avatar = bar.querySelector('.avatar');
+      if (avatar) bar.insertBefore(btn, avatar);
+      else bar.appendChild(btn);
+    }
+    paint();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', inject);
+  } else {
+    inject();
+  }
+})();
+
+/* ---------------- Toast ---------------- */
   var toastEl = document.getElementById('toast');
   if (!toastEl) {
     toastEl = document.createElement('div');

@@ -120,13 +120,13 @@ img, svg, table { max-width: 100%; }
 }
 .modal-backdrop.on { display: flex; align-items: flex-start; justify-content: center; }
 .modal {
-  width: 560px; max-width: 100%; margin: auto 0;
+  width: 800px; max-width: calc(100vw - 32px); margin: auto 0;
   background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-pop);
-  padding: 22px 24px 24px;
+  padding: 28px 32px 30px;
 }
 .modal h2 { margin: 0 0 2px; font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
 .modal .modal-sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
-.modal .mfields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.modal .mfields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; }
 .modal .mfield.full { grid-column: 1 / -1; }
 .modal .mfield label {
   display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
@@ -135,7 +135,7 @@ img, svg, table { max-width: 100%; }
 .modal .mfield label .req { color: var(--red); }
 .modal .mfield input, .modal .mfield select, .modal .mfield textarea {
   width: 100%; border: 1px solid var(--line); border-radius: 9px;
-  background: var(--surface-2); padding: 9px 11px; min-height: 40px;
+  background: var(--surface-2); padding: 11px 13px; min-height: 44px;
   outline: none; font-size: 13.5px; color: var(--ink);
 }
 .modal .mfield input:focus, .modal .mfield select:focus, .modal .mfield textarea:focus {
@@ -145,7 +145,7 @@ img, svg, table { max-width: 100%; }
 .modal .mfield .err { display: none; color: var(--red); font-size: 12px; margin-top: 4px; font-weight: 600; }
 .modal .mfield.invalid .err { display: block; }
 .modal .mfield textarea { min-height: 72px; resize: vertical; }
-.modal .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.modal .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
 .modal .modal-note { font-size: 12px; color: var(--muted); margin-top: 14px; }
 
 /* ---------- Toast (also defined in style.css / procurement inline CSS;
@@ -174,7 +174,11 @@ img, svg, table { max-width: 100%; }
   .shortcuts { grid-template-columns: repeat(2, 1fr); }
   .kpi-grid { grid-template-columns: 1fr 1fr; }
 }
+@media (max-width: 980px) {
+  .modal { width: 680px; }
+}
 @media (max-width: 720px) {
+  .modal { padding: 20px 18px 22px; }
   .modal .mfields { grid-template-columns: 1fr; }
   .kpi-grid { grid-template-columns: 1fr; }
   .notif-panel { top: 56px; }

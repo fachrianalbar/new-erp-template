@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>try{var __t=localStorage.getItem('nexcore_theme')||'light';document.documentElement.setAttribute('data-theme',__t);}catch(__e){document.documentElement.setAttribute('data-theme','light');}</script>
 <script>try{if(!sessionStorage.getItem('nexcore_auth')&&!localStorage.getItem('nexcore_auth_remember')){location.replace('index.html')}}catch(e){}</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -12,7 +13,7 @@
     <link rel="stylesheet" href="shared.css" />
 <style>
   :root{ --accent:#2f6fb2; --accent-strong:#1f4e80; --accent-soft:#e7eff8; }
-  @media (prefers-color-scheme: dark){ :root{ --accent:#6ea8dd; --accent-strong:#8fbfec; --accent-soft:#1d2f42; } }
+  html[data-theme="dark"] { --accent:#6ea8dd; --accent-strong:#8fbfec; --accent-soft:#1d2f42; }
   .module-badge{ background:linear-gradient(145deg,#6b87a3,#2f4359); box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 10px -4px rgba(47,67,89,.7); }
 </style>
 </head>

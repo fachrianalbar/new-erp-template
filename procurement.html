@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+<script>try{var __t=localStorage.getItem('nexcore_theme')||'light';document.documentElement.setAttribute('data-theme',__t);}catch(__e){document.documentElement.setAttribute('data-theme','light');}</script>
 <script>try{if(!sessionStorage.getItem('nexcore_auth')&&!localStorage.getItem('nexcore_auth_remember')){location.replace('index.html')}}catch(e){}</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -40,9 +41,7 @@
         --gap: 16px;
         --pad-x: 18px;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #121614;
+      html[data-theme="dark"] {          --bg: #121614;
           --surface: #1b211e;
           --surface-2: #212824;
           --ink: #e9efeb;
@@ -67,7 +66,6 @@
           --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px -18px rgba(0,0,0,.6);
           --shadow-pop: 0 24px 60px -20px rgba(0,0,0,.7);
         }
-      }
       * { box-sizing: border-box; }
       html, body { margin: 0; padding: 0; }
       body {
