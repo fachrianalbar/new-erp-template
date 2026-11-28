@@ -44,6 +44,23 @@
   </div>
 </header>
 
+    <!-- ======================= TAB BAR (browser-like) ======================= -->
+    <div class="tabbar">
+      <div class="tabbar-inner">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Open sections"></div>
+        <div class="newtab-wrap">
+          <button class="newtab-btn" id="newTabBtn" aria-label="Open a new tab" title="New tab">+</button>
+          <div class="newtab-menu" id="newTabMenu" role="menu" aria-label="Open section in a new tab">
+            <button data-newtab="overview" role="menuitem">Overview</button>
+            <button data-newtab="stock" role="menuitem">Stock</button>
+            <button data-newtab="warehouses" role="menuitem">Warehouses</button>
+            <button data-newtab="transfers" role="menuitem">Transfers</button>
+            <button data-newtab="products" role="menuitem">Products</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
 <main class="page">
   <p style="margin:0 0 14px;color:var(--muted);font-size:12px;letter-spacing:.05em;text-transform:uppercase;font-weight:700">Prototype &middot; Sample data only &mdash; no real stock figures</p>
 
@@ -245,8 +262,100 @@
   var views={overview:document.getElementById('view-overview'),stock:document.getElementById('view-stock'),warehouses:document.getElementById('view-warehouses'),transfers:document.getElementById('view-transfers'),products:document.getElementById('view-products')};
   var navBtns=Array.prototype.slice.call(document.querySelectorAll('.topnav button'));
   function show(n){Object.keys(views).forEach(function(k){views[k].classList.toggle('on',k===n)});navBtns.forEach(function(b){b.classList.toggle('active',b.getAttribute('data-nav')===n)});window.scrollTo({top:0});}
-  navBtns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-nav'))})});
-  document.querySelectorAll('[data-goto]').forEach(function(el){el.addEventListener('click',function(){show(el.getAttribute('data-goto'))})});
+
+        /* ---- browser-like tabs ---- */
+        var tabDefs = {
+          overview: { title: 'Overview', view: 'overview' },
+          stock: { title: 'Stock', view: 'stock' },
+          warehouses: { title: 'Warehouses', view: 'warehouses' },
+          transfers: { title: 'Transfers', view: 'transfers' },
+          products: { title: 'Products', view: 'products' },        };
+        var openTabs = [{ key: 'overview', title: 'Overview' }];
+        var activeKey = 'overview';
+        var tabsEl = document.getElementById('tabs');
+
+        function renderTabs() {
+          tabsEl.innerHTML = '';
+          openTabs.forEach(function (t) {
+            var b = document.createElement('button');
+            b.className = 'tab' + (t.key === activeKey ? ' active' : '');
+            b.setAttribute('role', 'tab');
+            b.setAttribute('aria-selected', t.key === activeKey ? 'true' : 'false');
+            b.title = t.title;
+            var label = document.createElement('span');
+            label.className = 't'; label.textContent = t.title;
+            b.appendChild(label);
+            if (t.key !== 'overview') {
+              var x = document.createElement('span');
+              x.className = 'tab-x'; x.textContent = '\u00d7';
+              x.setAttribute('aria-label', 'Close tab ' + t.title);
+              x.setAttribute('title', 'Close tab');
+              x.addEventListener('click', function (e) { e.stopPropagation(); closeTab(t.key); });
+              b.appendChild(x);
+            }
+            b.addEventListener('click', function () { activateTab(t.key); });
+            tabsEl.appendChild(b);
+          });
+          var activeEl = tabsEl.querySelector('.tab.active');
+          if (activeEl) activeEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+
+        function activateTab(key) {
+          var found = null;
+          openTabs.forEach(function (o) { if (o.key === key) found = o; });
+          if (!found) return;
+          activeKey = key;
+          show(tabDefs[key].view);
+          renderTabs();
+        }
+
+        function openTab(key, title) {
+          var existing = null;
+          openTabs.forEach(function (o) { if (o.key === key) existing = o; });
+          if (existing) {
+            if (title) existing.title = title;
+            activateTab(key);
+            return;
+          }
+          var def = tabDefs[key] || { title: key, view: key };
+          openTabs.push({ key: key, title: title || def.title });
+          activateTab(key);
+        }
+
+        function closeTab(key) {
+          if (key === 'overview') return;
+          var idx = -1;
+          openTabs.forEach(function (o, i) { if (o.key === key) idx = i; });
+          if (idx === -1) return;
+          var wasActive = key === activeKey;
+          openTabs.splice(idx, 1);
+          if (wasActive) {
+            var next = openTabs[Math.max(0, idx - 1)] || openTabs[0];
+            activeKey = next.key;
+            show(tabDefs[next.key].view);
+          }
+          renderTabs();
+        }
+
+        /* "+" button: dropdown to open any section in a new tab */
+        var newTabBtn = document.getElementById('newTabBtn');
+        var newTabMenu = document.getElementById('newTabMenu');
+        newTabBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          newTabMenu.classList.toggle('on');
+        });
+        document.querySelectorAll('#newTabMenu [data-newtab]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            newTabMenu.classList.remove('on');
+            openTab(b.getAttribute('data-newtab'));
+          });
+        });
+        document.addEventListener('click', function (e) {
+          if (!newTabMenu.contains(e.target) && e.target !== newTabBtn) newTabMenu.classList.remove('on');
+        });
+        renderTabs();
+  navBtns.forEach(function(b){b.addEventListener('click',function(){openTab(b.getAttribute('data-nav'))})});
+  document.querySelectorAll('[data-goto]').forEach(function(el){el.addEventListener('click',function(){openTab(el.getAttribute('data-goto'))})});
   document.querySelectorAll('[data-toast]').forEach(function(el){el.addEventListener('click',function(){toast(el.getAttribute('data-toast'))})});
   function bindSearch(id,tableId){var s=document.getElementById(id);if(!s)return;s.addEventListener('input',function(){var q=s.value.trim().toLowerCase();document.querySelectorAll('#'+tableId+' tbody tr').forEach(function(r){r.style.display=!q||r.textContent.toLowerCase().indexOf(q)!==-1?'':'none'})});}
   bindSearch('stockSearch','stockTable');bindSearch('prodSearch','prodTable');
@@ -257,7 +366,7 @@
     var ic=document.createElement('span');ic.className='tile-ic';ic.style.background=a[1];ic.style.fontWeight='800';ic.style.fontSize='15px';ic.textContent=a[2];
     var lb=document.createElement('span');lb.textContent=a[0];
     b.appendChild(ic);b.appendChild(lb);
-    b.addEventListener('click',function(){launcher.classList.remove('on');if(a[3]){window.location.href=a[3]}else if(a[0]==='Inventory'){show('overview')}else{toast(a[0]+' follows the same inside layout — Inventory is the designed sample')}});
+    b.addEventListener('click',function(){launcher.classList.remove('on');if(a[3]){window.location.href=a[3]}else if(a[0]==='Inventory'){openTab('overview')}else{toast(a[0]+' follows the same inside layout — Inventory is the designed sample')}});
     appGrid.appendChild(b);
   });
   var launcher=document.getElementById('launcher');
